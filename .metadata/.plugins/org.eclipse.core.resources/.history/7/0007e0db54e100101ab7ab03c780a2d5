@@ -1,0 +1,116 @@
+package com.ecom.productcatalog.config;
+
+import java.util.Arrays;
+
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.stereotype.Component;
+
+import com.ecom.productcatalog.model.Category;
+import com.ecom.productcatalog.model.Product;
+import com.ecom.productcatalog.repository.CategoryRepository;
+import com.ecom.productcatalog.repository.ProductRepository;
+
+@Component
+public class DataSeeder implements CommandLineRunner {
+	
+	private final ProductRepository productRepository;
+	private final CategoryRepository categoryRepository;
+	
+	public DataSeeder(ProductRepository produdctRepository, CategoryRepository categoryRepository) {
+		this.productRepository = produdctRepository;
+		this.categoryRepository = categoryRepository;
+	}
+	
+	@Override
+	public void run(String... args) throws Exception {
+		// clear all existing data
+		categoryRepository.deleteAll();
+		productRepository.deleteAll();
+		
+		//create categories
+		Category electronics =new Category();
+		electronics.setName("Electronics");
+		
+		Category home =new Category();
+		home.setName("Home and Kitchen");
+		
+		Category fashion =new Category();
+		fashion.setName("fashion");
+		
+		categoryRepository.saveAll(Arrays.asList(electronics,home,fashion));
+		
+		//create product
+		
+		//product 1
+		Product phone = new Product();
+		phone.setName("iPhone 15");
+		phone.setDescription("Latest Apple iPhone");
+		phone.setImageUrl("");
+		phone.setPrice(699.99);
+		phone.setCategory(electronics);
+		productRepository.save(phone);
+		
+		//product 2
+		Product laptop = new Product();
+		laptop.setName("MacBook Air M2");
+		laptop.setDescription("Apple MacBook Air with M2 processor");
+		laptop.setImageUrl("https://example.com/images/macbook-air-m2.jpg");
+		laptop.setPrice(1199.99);
+		laptop.setCategory(electronics);
+		productRepository.save(laptop);
+		
+		//product 3
+		Product headphones = new Product();
+		headphones.setName("Sony WH-1000XM5");
+		headphones.setDescription("Noise-cancelling wireless headphones");
+		headphones.setImageUrl("https://example.com/images/sony-xm5.jpg");
+		headphones.setPrice(349.99);
+		headphones.setCategory(electronics);
+		productRepository.save(headphones);
+		
+		//product 4
+		Product tshirt = new Product();
+		tshirt.setName("Men's Cotton T-Shirt");
+		tshirt.setDescription("Comfortable cotton t-shirt");
+		tshirt.setImageUrl("https://example.com/images/tshirt.jpg");
+		tshirt.setPrice(19.99);
+		tshirt.setCategory(fashion);
+		productRepository.save(tshirt);
+
+		//product 5
+		Product shoes = new Product();
+		shoes.setName("Running Shoes");
+		shoes.setDescription("Lightweight running shoes for daily workouts");
+		shoes.setImageUrl("https://example.com/images/running-shoes.jpg");
+		shoes.setPrice(89.99);
+		shoes.setCategory(fashion);
+		productRepository.save(shoes);
+		
+		// Product 6
+		Product blender = new Product();
+		blender.setName("Kitchen Blender");
+		blender.setDescription("High-speed blender for smoothies and shakes");
+		blender.setImageUrl("https://example.com/images/blender.jpg");
+		blender.setPrice(79.99);
+		blender.setCategory(home);
+		productRepository.save(blender);
+
+		// Product 7
+		Product vacuum = new Product();
+		vacuum.setName("Vacuum Cleaner");
+		vacuum.setDescription("Powerful vacuum cleaner for home cleaning");
+		vacuum.setImageUrl("https://example.com/images/vacuum.jpg");
+		vacuum.setPrice(149.99);
+		vacuum.setCategory(home);
+		productRepository.save(vacuum);
+		
+		// Product 8
+		Product cookware = new Product();
+		cookware.setName("Non-Stick Cookware Set");
+		cookware.setDescription("Durable non-stick cookware set for everyday cooking");
+		cookware.setImageUrl("https://example.com/images/cookware.jpg");
+		cookware.setPrice(199.99);
+		cookware.setCategory(home);
+		productRepository.save(cookware);
+	}
+}

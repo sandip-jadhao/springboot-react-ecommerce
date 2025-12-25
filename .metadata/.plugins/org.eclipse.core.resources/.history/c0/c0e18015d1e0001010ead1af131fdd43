@@ -1,0 +1,20 @@
+package com.ecom.productcatalog.controller;
+
+import java.util.List;
+
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.ecom.productcatalog.model.Product;
+
+@RestController
+@RequestMapping("/api/products")
+public class ProductController {
+	
+	private ProductService productService;
+	
+	public List<Product> getAllProducts(){
+		return productService.getAllProducts();
+	}
+	
+}

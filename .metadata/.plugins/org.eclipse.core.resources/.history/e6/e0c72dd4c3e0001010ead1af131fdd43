@@ -1,0 +1,10 @@
+package com.ecom.productcatalog.model;
+
+import java.util.*;
+
+public class Category {
+	private Long id;
+	private String name;
+	
+	private Set<Product> products;
+}
