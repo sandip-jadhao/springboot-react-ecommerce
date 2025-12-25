@@ -1,0 +1,18 @@
+# Eclipse
+.metadata/
+.project
+.classpath
+.settings/
+
+# VS Code
+.vscode/
+
+# Backend
+productcatalog/target/
+
+# Frontend
+productcatalog-react/node_modules/
+productcatalog-react/build/
+
+# OS
+.DS_Store
